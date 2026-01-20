@@ -28,9 +28,7 @@ st.markdown(style_code, unsafe_allow_html=True)
 @st.cache_data
 def load_data():
     df = pd.read_csv('movies.csv')
-    # If you have a bollywood.csv, uncomment these lines:
-    # df_bolly = pd.read_csv('bollywood.csv')
-    # df = pd.concat([df, df_bolly], ignore_index=True)
+
     
     df['title'] = df['title'].fillna('Unknown')
     df['overview'] = df['overview'].fillna('')
@@ -99,4 +97,5 @@ with st.sidebar:
         st.write(f"• {item}")
     if st.sidebar.button("Clear History"):
         st.session_state['history'] = []
+
         st.rerun()
